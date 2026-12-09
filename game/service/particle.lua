@@ -1,6 +1,6 @@
 local ltask = require "ltask"
 local effects = require "particle_effects"
-local spritemgr = require "soluna.spritemgr"
+local srender = require "soluna.render"
 local matradial = require "ext.material.radial_shape"
 
 global require, ipairs, math, table, type
@@ -14,8 +14,8 @@ local FULL_CIRCLE <const> = math.pi * 2.0
 local EMPTY <const> = {}
 
 local batches = {
-	spritemgr.newbatch(),
-	spritemgr.newbatch(),
+	srender.batch(1),
+	srender.batch(1),
 }
 local particles = {}
 local render
@@ -257,6 +257,7 @@ do
 		math.randomseed(now + 0x6765)
 		current_batch = batches[current_index]
 		current_batch:reset()
+		current_batch:pass(1)
 
 		ltask.fork(function()
 			while not quit do
@@ -314,6 +315,7 @@ function S.tick()
 	local index = current_index == 1 and 2 or 1
 	local batch = batches[index]
 	batch:reset()
+	batch:pass(1)
 	update_particles(frame.dt)
 	draw_particles(batch)
 	current_index = index
