@@ -1,7 +1,7 @@
 @vs vs
 layout(binding = 0) uniform vs_params {
-	vec2 framesize;
-	float texsize;
+	vec4 framesize;
+	vec2 texsize;
 };
 
 in vec3 position;
@@ -50,8 +50,7 @@ void main() {
 	shape0 = vec4(kind, radius, thickness, inner_softness);
 	shape1 = vec4(outer_softness, power, 0.0, 0.0);
 
-	vec2 clip = pos * framesize;
-	gl_Position = vec4(clip.x - 1.0, clip.y + 1.0, 0.0, 1.0);
+	gl_Position = vec4(pos * framesize.xy + framesize.zw, 0.0, 1.0);
 }
 @end
 
